@@ -140,3 +140,16 @@ describe('regressão: toast vazio invisível (auditoria 18/12, ESP-14)', () => {
     expect(getComputedStyle(toast).visibility).toBe('hidden');
   });
 });
+
+describe('toast (regressao ESP-14)', () => {
+  it('toast vazio fica oculto e com texto fica visivel', () => {
+    const css = readFileSync(join(process.cwd(), 'src/styles.css'), 'utf8');
+    const bloco = css.match(/#toast \{[^}]*\}/)?.[0] ?? '';
+    expect(bloco).toContain('visibility: hidden');
+    expect(css).toContain('#toast.visivel');
+    expect(css.match(/#toast\.visivel \{[^}]*\}/)?.[0] ?? '').toContain('visibility: visible');
+    const main = readFileSync(join(process.cwd(), 'src/main.js'), 'utf8');
+    expect(main).toMatch(/function toast\(mensagem\)/);
+    expect(main).toContain("classList.add('visivel')");
+  });
+});
