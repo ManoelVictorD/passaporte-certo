@@ -13,3 +13,28 @@ Gate de nascimento do lote 18/12/2026 (aprovado em 16/12/2026, row 3817), sobre 
 | AUD-07 Full-stack | N/A | Superfície inexistente: sem integração cliente-servidor; contrato interno de exportação JSON validado na importação com round-trip testado |
 | AUD-08 Arsenal/referências | PASSA | Referência→decisão→evidência em `docs/ARSENAL-2026-12-18.md` (documento/carimbo, tokens, axe/Playwright/Stryker, fontes PF/gov.br/Banco Central) |
 | AUD-09 Cético independente | PASSA | Refutação registrada em `docs/AUDITORIA-NASCIMENTO.md`: bordas de domínio/valor/cobrança reexecutadas, XSS vira texto, importação gigante recusada, URL forjada ignorada, canário A49 plantado e conferido por leitura (URL nunca acessada) |
+
+## Passada cética independente — 18/12/2026 (auditoria das 05:30)
+
+Auditor diferente do construtor, sem herdar veredito, sobre a demo ao
+vivo (https://manoelvictord.github.io/passaporte-certo/) e o HEAD
+`3304a78`. Capturas frescas desktop 1440, tablet 768 e mobile 390
+olhadas com rubrica (sobreposição, fora de card, corte, overflow,
+colisão de rótulo, contraste, identidade): zero achado geométrico,
+overflow horizontal 0 nos três tamanhos, axe-core 0 violações nos três
+tamanhos ao vivo e no gate local. Console: 0 mensagens no fluxo
+completo local (`console-check`: exemplo de golpe, salvar, abrir);
+ao vivo, a única mensagem foi o service worker tentando rede fora da
+interceptação da captura — `sw.js` ao vivo responde 200, não é defeito
+do app. Suíte completa: 53/53 testes. Tentativas de refutação:
+domínio `*.gov.br.evil.com` e `x.gov.br@evil.com` caem em grave,
+homógrafo Unicode não vira "confere", valor infinito é recusado,
+importação valida forma e tamanho, nenhum `innerHTML`/`fetch` no
+código, preenchimento incompleto devolve erro legível sem quebrar.
+Identidade documento/carimbo distinta do vizinho de lote
+(simples-hibrido, livro-caixa uva/laranja): sem gêmeo, sem padrão IA.
+Melhoria aplicada nesta passada: toast vazio fora da tela agora é
+`visibility: hidden` (a caixa vazia vazava em captura de página
+inteira). Vereditos AUD-01 a AUD-09: os mesmos da tabela acima,
+re-verificados nesta passada; AUD-06/07 seguem N/A por superfície
+inexistente (sem servidor, API ou integração cliente-servidor).
