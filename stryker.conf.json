@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "vitest",
+  "mutate": ["src/lib/regras.js", "src/lib/validators.js", "src/lib/store.js", "src/lib/relatorio.js"],
+  "thresholds": { "high": 90, "low": 73, "break": 73 },
+  "reporters": ["clear-text", "progress"],
+  "coverageAnalysis": "perTest",
+  "timeoutMS": 60000,
+  "concurrency": 2
+}

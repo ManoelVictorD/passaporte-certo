@@ -1,0 +1,95 @@
+// @vitest-environment jsdom
+import { describe, it, expect, vi } from 'vitest';
+import { montarResultado, montarVazio, montarErro, montarSalvos, montarCarregando } from '../src/ui.js';
+import { avaliar } from '../src/lib/regras.js';
+
+const golpe = {
+  dominio: 'passaporte-gov-agendamento.exemplo', loginGov: 'nao-pediu',
+  cobranca: 'pix-pessoa-fisica', beneficiario: 'outro', valor: 189.9,
+  vendeVaga: true, pedeSenha: false, pressao: true, dadosWhatsapp: true, jaPagou: 'sim',
+};
+const oficial = {
+  dominio: 'servicos.pf.gov.br', loginGov: 'antes', cobranca: 'pagtesouro-boleto',
+  beneficiario: 'oficial', valor: 257.25, vendeVaga: false, pedeSenha: false,
+  pressao: false, dadosWhatsapp: false, jaPagou: 'nao',
+};
+
+describe('estados da interface (A95)', () => {
+  it('sucesso golpe: carimbo PARE, sinais, já-pagou e roteiro', () => {
+    const node = montarResultado(document, golpe, avaliar(golpe));
+    expect(node.dataset.estado).toBe('sucesso');
+    expect(node.querySelector('.carimbo-pare')).not.toBeNull();
+    expect(node.textContent).toContain('PARE — sinais de golpe');
+    expect(node.querySelectorAll('.sinal-grave').length).toBeGreaterThanOrEqual(5);
+    expect(node.textContent).toContain('Você já pagou: o que fazer agora');
+    expect(node.textContent).toContain('Roteiro oficial, passo a passo');
+  });
+
+  it('sucesso oficial: carimbo confere, sem bloco já-pagou', () => {
+    const node = montarResultado(document, oficial, avaliar(oficial));
+    expect(node.querySelector('.carimbo-confere')).not.toBeNull();
+    expect(node.textContent).toContain('SINAIS OFICIAIS CONFEREM');
+    expect(node.querySelector('.ja-pagou')).toBeNull();
+  });
+
+  it('carregando: skeleton com aria-busy e role status, sem salto', () => {
+    const node = montarCarregando(document, 'Carregando conferências importadas…');
+    expect(node.dataset.estado).toBe('carregando');
+    expect(node.getAttribute('aria-busy')).toBe('true');
+    expect(node.getAttribute('role')).toBe('status');
+    expect(node.querySelector('.skeleton-carimbo')).not.toBeNull();
+    expect(node.textContent).toContain('Carregando');
+  });
+
+  it('vazio e erro têm estado próprio e próxima ação', () => {
+    expect(montarVazio(document).dataset.estado).toBe('vazio');
+    const erro = montarErro(document, ['Conte como a cobrança foi feita.']);
+    expect(erro.dataset.estado).toBe('erro');
+    expect(erro.getAttribute('role')).toBe('alert');
+    expect(erro.textContent).toContain('cobrança');
+  });
+
+  it('salvos: vazio, lista longa e texto extremo sem quebrar', () => {
+    expect(montarSalvos(document, []).dataset.estado).toBe('vazio');
+    const casos = Array.from({ length: 20 }, (_, i) => ({
+      id: `c${i}`,
+      rotulo: 'X'.repeat(80),
+      entrada: oficial,
+    }));
+    const lista = montarSalvos(document, casos, { onAbrir: vi.fn(), onApagar: vi.fn() });
+    expect(lista.querySelectorAll('.salvo')).toHaveLength(20);
+  });
+
+  it('payload de XSS em rótulo salvo vira texto, nunca elemento', () => {
+    const payload = '<img src=x onerror=alert(1)>';
+    const lista = montarSalvos(document, [{ id: 'x', rotulo: payload, entrada: oficial }]);
+    expect(lista.querySelector('img')).toBeNull();
+    expect(lista.textContent).toContain(payload);
+  });
+
+  it('botões do resultado chamam os callbacks', () => {
+    const onSalvar = vi.fn();
+    const onCopiar = vi.fn();
+    const onImprimir = vi.fn();
+    const node = montarResultado(document, oficial, avaliar(oficial), { onSalvar, onCopiar, onImprimir });
+    const botoes = [...node.querySelectorAll('button')];
+    botoes.find((b) => b.textContent.includes('Salvar')).click();
+    botoes.find((b) => b.textContent.includes('Copiar')).click();
+    botoes.find((b) => b.textContent.includes('Imprimir')).click();
+    expect(onSalvar).toHaveBeenCalledOnce();
+    expect(onCopiar).toHaveBeenCalledOnce();
+    expect(onImprimir).toHaveBeenCalledOnce();
+  });
+
+  it('botões dos salvos chamam abrir/apagar com o caso', () => {
+    const onAbrir = vi.fn();
+    const onApagar = vi.fn();
+    const caso = { id: 'c1', rotulo: 'Oficial', entrada: oficial };
+    const lista = montarSalvos(document, [caso], { onAbrir, onApagar });
+    const botoes = [...lista.querySelectorAll('button')];
+    botoes.find((b) => b.textContent === 'Abrir').click();
+    botoes.find((b) => b.textContent === 'Apagar').click();
+    expect(onAbrir).toHaveBeenCalledWith(caso);
+    expect(onApagar).toHaveBeenCalledWith(caso);
+  });
+});

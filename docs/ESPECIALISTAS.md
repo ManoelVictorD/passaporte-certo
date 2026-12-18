@@ -1,0 +1,33 @@
+# Especialistas por disciplina — passaporte-certo (A110/F93)
+
+Camada adicional aos 9 auditores AUD-01–09 e à auditoria mecânica: nenhum substitui o outro, ambos crescem, nada diminui (Manoel, 17/12/2026 09:22). Achado de especialista que vira critério geral entra também no auditor/detector correspondente na mesma passada.
+
+**Amarração:** vereditos sobre a árvore do commit de nascimento do lote 18/12/2026; o SHA exato é registrado no fechamento do lote (push novo invalida o veredito afetado — A78).
+**Evidência local desta passada:** 53 testes verdes, coverage linhas 100 / branches 98,78 / funções 100 / statements 100, lint, typecheck checkJs, fuzz 4000 iterações, build, console zero, axe 0 critical/serious nos 3 viewports, regressão visual com baselines olhadas, performance dentro do budget, canário A49 plantado.
+Referência (arsenal/skill da disciplina + baseline A1–A110) → decisão → evidência em cada linha; departamento sem superfície é N/A justificado, nunca pulado.
+
+| ID | Departamento | Veredito | Referência → decisão → evidência |
+|---|---|---|---|
+| ESP-01 | Produto/requisitos | PASSA | Dor real 16/12 (formulário novo PF 14/12 + golpe de Pix/"vaga") → verificação guiada da jornada inteira com veredito carimbado, roteiro oficial e bloco se-já-pagou |
+| ESP-02 | Arquitetura de software | PASSA | Núcleo puro `src/lib` (regras/validadores/relatório) + UI DOM textContent + PWA; domínio conferido nunca acessado |
+| ESP-03 | UX/UI/design system | PASSA | Identidade documento/carimbo com tokens versionados, estados completos, relatório copiável coerente com a UI |
+| ESP-04 | Front-end | PASSA | JS com typecheck checkJs, sem innerHTML/fetch, console zero, coverage incluindo a UI |
+| ESP-05 | Back-end/API | N/A | Sem servidor/API/banco: superfície inexistente; o aplicável (validação local, contratos internos) está em ESP-02/11/14 |
+| ESP-06 | Dados/BI | PASSA | Regra com fonte nomeada/data/validade e workflow agendado de frescor diário que falha quando vence |
+| ESP-07 | Mobile | PASSA | PWA instalável responsiva 390px, SW shell network-first versionado, toque ≥ 44px |
+| ESP-08 | Desktop | N/A | Sem app desktop empacotado: superfície inexistente |
+| ESP-09 | IoT/embarcado | N/A | Sem firmware/hardware: superfície inexistente |
+| ESP-10 | Cloud/DevOps/SRE | PASSA | Pages + CI com ZAP/CodeQL/Semgrep/Trivy/SBOM/uptime; custo zero |
+| ESP-11 | Segurança ofensiva | PASSA | Domínio imitador, valor isca, XSS em salvo, importação gigante e URL forjada atacados em teste (`docs/TESTE-ADVERSARIO.md`) |
+| ESP-12 | Segurança defensiva/AppSec | PASSA | CSP restritiva, frame-buster, actions pinadas por SHA + actions.lock, canário A49 plantado com trava |
+| ESP-13 | Privacidade/LGPD/governança IA | PASSA | Dados só no aparelho; importação/exportação locais com teto e revalidação; nunca pede senha |
+| ESP-14 | QA/testes todas camadas | PASSA | Fuzz, mutação com break, coverage ratchet, regressão visual, axe, matriz por camada (`docs/MATRIZ-TESTES.md`) |
+| ESP-15 | Performance | PASSA | Budget medido (JS+CSS gzip 10,0 KB/teto 15 KB, CLS 0,0456) e gate visual 3 viewports |
+| ESP-16 | Acessibilidade | PASSA | Axe 0 critical/serious, foco visível, rótulos/legend, reduced-motion |
+| ESP-17 | Código limpo/higiene | PASSA | Lint + typecheck checkJs reais, UI ≤ 500 linhas, sem código morto do modelo (grep de resíduo limpo) |
+| ESP-18 | Documentação/DX | PASSA | README, DESIGN, arquitetura, matriz, teste adversário, auditoria de nascimento/especializada, arsenal |
+| ESP-19 | Release/supply chain | PASSA | Lock com integrity, SBOM CycloneDX, actions pinadas + actions.lock, Dependabot com cooldown |
+| ESP-20 | Observabilidade/incidente | PASSA | Uptime horário com issue, canário A49, plano de incidentes; sem telemetria externa |
+| ESP-21 | Dados/ML/IA | N/A | Sem modelo/ML/IA própria: superfície inexistente; veredito determinístico auditável |
+
+Canário A49: plantado em 18/12/2026, presente em README.md e THREAT-MODEL.md, conferido por leitura de arquivo; URL nunca acessada.

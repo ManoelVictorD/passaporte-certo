@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passaporte Certo — esse site do passaporte é oficial ou é golpe?</title>
+<meta name="description" content="Confira os sinais do site ou anúncio do passaporte: domínio gov.br, login gov.br antes do formulário, taxa de R$ 257,25 via PagTesouro/boleto e beneficiário Ministério da Justiça/Tesouro Nacional. Veredito carimbado, roteiro oficial e o que fazer se já pagou. Grátis, offline, sem cadastro, tudo no seu aparelho.">
+<meta name="theme-color" content="#0b3d66">
+<!--
+  CSP via meta (GitHub Pages não permite header). Sem a diretiva de
+  framing: ela só vale por header e o navegador emite mensagem no
+  console (baseline A39). A proteção contra framing é o frame-buster
+  em JS (frame-buster.js), registrado no THREAT-MODEL.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="cabecalho-documento">
+  <div class="cabecalho-interno">
+    <div class="selo-documento" aria-hidden="true"><span>PC</span></div>
+    <div class="cabecalho-texto">
+      <p class="cabecalho-kicker">Formulário de conferência · pedido de passaporte</p>
+      <h1>Passaporte Certo</h1>
+      <p class="cabecalho-sub">Desde <strong>14/12/2026</strong> o pedido oficial tem formulário novo, com <strong>login gov.br antes do preenchimento</strong> e taxa comum de <strong>R$ 257,25</strong>. Confira aqui se o site ou anúncio que você viu é o oficial — ou golpe.</p>
+      <nav aria-label="Navegação principal">
+        <a href="#conferir">Conferir</a>
+        <a href="#salvos">Salvos</a>
+        <a href="#fontes">Fontes</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="conferir" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir" class="titulo-secao"><span class="campo-num">Campo 01</span> O que o site ou anúncio mostrou</h2>
+    <form id="form-conferencia" novalidate>
+      <div class="campo">
+        <label for="dominio">Endereço do site (domínio)</label>
+        <input id="dominio" name="dominio" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="ex.: servicos.pf.gov.br">
+        <p class="ajuda">Cole ou digite o endereço que você viu. Ele é analisado só aqui, no seu aparelho — esta página nunca acessa o endereço conferido. Pode deixar em branco se não souber.</p>
+      </div>
+
+      <fieldset class="campo-opcoes">
+        <legend>O site pediu login gov.br antes do formulário?</legend>
+        <label class="opcao"><input type="radio" name="loginGov" value="antes"> Sim, pediu login gov.br antes de preencher</label>
+        <label class="opcao"><input type="radio" name="loginGov" value="nao-pediu"> Não, abriu direto no formulário/pagamento</label>
+        <label class="opcao"><input type="radio" name="loginGov" value="nao-sei"> Não sei / não reparei</label>
+      </fieldset>
+
+      <fieldset class="campo-opcoes">
+        <legend>Como a cobrança foi (ou seria) feita?</legend>
+        <label class="opcao"><input type="radio" name="cobranca" value="pagtesouro-boleto"> PagTesouro ou boleto gerado pelo sistema</label>
+        <label class="opcao"><input type="radio" name="cobranca" value="pix-pessoa-fisica"> Pix para pessoa física</label>
+        <label class="opcao"><input type="radio" name="cobranca" value="pix-empresa"> Pix para empresa qualquer</label>
+        <label class="opcao"><input type="radio" name="cobranca" value="cartao-site"> Cartão em site qualquer</label>
+        <label class="opcao"><input type="radio" name="cobranca" value="ainda-nao"> Ainda não cobrou nada</label>
+      </fieldset>
+
+      <fieldset class="campo-opcoes">
+        <legend>Quem aparece como beneficiário do pagamento?</legend>
+        <label class="opcao"><input type="radio" name="beneficiario" value="oficial"> Ministério da Justiça / Tesouro Nacional (CNPJ 00.394.494…)</label>
+        <label class="opcao"><input type="radio" name="beneficiario" value="outro"> Outro nome</label>
+        <label class="opcao"><input type="radio" name="beneficiario" value="nao-conferi"> Não conferi o beneficiário</label>
+      </fieldset>
+
+      <div class="campo">
+        <label for="valor">Valor cobrado (R$, se já apareceu)</label>
+        <input id="valor" name="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 257,25">
+        <p class="ajuda">A taxa comum oficial é R$ 257,25. Pode deixar em branco se nenhum valor apareceu.</p>
+      </div>
+
+      <fieldset class="campo-opcoes">
+        <legend>Marque o que também aconteceu</legend>
+        <label class="opcao"><input type="checkbox" id="vende-vaga" name="vendeVaga"> Vende "vaga" ou agendamento garantido</label>
+        <label class="opcao"><input type="checkbox" id="pede-senha" name="pedeSenha"> Pede a senha do gov.br fora do gov.br</label>
+        <label class="opcao"><input type="checkbox" id="pressao" name="pressao"> Pressão de urgência ou desconto relâmpago</label>
+        <label class="opcao"><input type="checkbox" id="dados-whatsapp" name="dadosWhatsapp"> Pede dados/documentos por conversa em aplicativo de mensagem</label>
+      </fieldset>
+
+      <fieldset class="campo-opcoes">
+        <legend>Você já pagou alguma coisa?</legend>
+        <label class="opcao"><input type="radio" name="jaPagou" value="nao"> Ainda não paguei</label>
+        <label class="opcao"><input type="radio" name="jaPagou" value="sim"> Já paguei</label>
+      </fieldset>
+
+      <p id="erro-form" class="erro" role="alert" hidden></p>
+      <button type="submit" class="botao-carimbo">Carimbar o veredito</button>
+      <button type="button" id="botao-exemplo" class="botao-secundario">Ver um exemplo de golpe</button>
+    </form>
+    <div id="resultado" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-carimbo" aria-hidden="true"></div><p>Carregando o carimbo do veredito…</p></div></div>
+  </section>
+
+  <section id="salvos" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos" class="titulo-secao"><span class="campo-num">Campo 02</span> Conferências salvas neste aparelho</h2>
+    <p class="ajuda">Salvas só aqui, no seu navegador. Nada é enviado para servidor nenhum.</p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-salvos">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos (.json)</button>
+      <label class="botao-secundario rotulo-arquivo" for="importar">Importar salvos</label>
+      <input type="file" id="importar" accept="application/json,.json" class="oculto">
+    </div>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+  </section>
+
+  <section id="fontes" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes" class="titulo-secao"><span class="campo-num">Campo 03</span> De onde vem cada sinal</h2>
+    <ul class="fontes">
+      <li><strong>Formulário novo com login antes:</strong> Polícia Federal — novo formulário de pedido de passaporte integrado ao gov.br, com login antes do preenchimento, lançado em 14/12/2026 (conferido em 14/12/2026).</li>
+      <li><strong>Taxa comum de R$ 257,25:</strong> Polícia Federal / PagTesouro — pagamento via PagTesouro ou boleto gerado pelo próprio sistema (conferido em 16/12/2026).</li>
+      <li><strong>Beneficiário oficial:</strong> Ministério da Justiça / Tesouro Nacional, CNPJ iniciado em 00.394.494 — nunca pessoa física ou empresa qualquer (conferido em 16/12/2026).</li>
+      <li><strong>Domínio oficial:</strong> o pedido vive em domínio gov.br; site fora de gov.br cobrando pelo pedido não é o canal oficial (conferido em 16/12/2026).</li>
+      <li><strong>"Vaga" não se vende:</strong> o agendamento é feito no sistema oficial após o pagamento da taxa (conferido em 16/12/2026).</li>
+      <li><strong>Se já pagou Pix em golpe:</strong> Banco Central — Mecanismo Especial de Devolução (MED), pedido pelo próprio banco, o quanto antes; e boletim de ocorrência na Polícia Civil (conferido em 16/12/2026).</li>
+    </ul>
+    <p class="aviso-educativo">Ferramenta educativa e gratuita, sem vínculo com a Polícia Federal ou o gov.br. Ela não faz pedido de passaporte, não coleta dados e nunca pede senha. Antes de pagar qualquer valor, confirme no canal oficial em domínio gov.br. Regras conferidas em 18/12/2026.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Passaporte Certo — confira antes de pagar: domínio gov.br, login antes do formulário, taxa de R$ 257,25 para o beneficiário oficial. Tudo o que você digita fica no seu aparelho.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="erro">O Passaporte Certo precisa de JavaScript para funcionar — toda a conferência é local, no seu aparelho.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
