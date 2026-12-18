@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 — 2026-12-18
+
+- Regressão automatizada do toast vazio invisível (parecer ESP-14 de
+  18/12): a correção da auditoria tinha sido só CSS+doc, sem trava.
+  `tests/ui-estados.test.js` agora aplica as regras reais de
+  `#toast`/`#toast.visivel` do `styles.css` e confere o estilo
+  computado (vazio sem `.visivel` = `visibility: hidden`; com texto
+  e `.visivel` = `visible`; ao esconder, volta a `hidden`) — o teste
+  reprova no CSS anterior à correção.
+
 ## 1.0.0 — 2026-12-18
 
 Nascimento completo (lote GitHub 18/12/2026, aprovado em 16/12/2026):

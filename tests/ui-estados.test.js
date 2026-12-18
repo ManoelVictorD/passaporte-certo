@@ -2,6 +2,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { montarResultado, montarVazio, montarErro, montarSalvos, montarCarregando } from '../src/ui.js';
 import { avaliar } from '../src/lib/regras.js';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const golpe = {
   dominio: 'passaporte-gov-agendamento.exemplo', loginGov: 'nao-pediu',
@@ -91,5 +93,50 @@ describe('estados da interface (A95)', () => {
     botoes.find((b) => b.textContent === 'Apagar').click();
     expect(onAbrir).toHaveBeenCalledWith(caso);
     expect(onApagar).toHaveBeenCalledWith(caso);
+  });
+});
+
+describe('regressão: toast vazio invisível (auditoria 18/12, ESP-14)', () => {
+  // A correção de 18/12 foi só CSS+doc, sem trava: a caixa vazia do
+  // toast (fora da tela por transform) vazava em captura de página
+  // inteira. Este teste aplica as regras reais de #toast do
+  // styles.css e confere o estilo computado — no CSS anterior (sem
+  // visibility) ele reprova.
+  function montarToast() {
+    const css = readFileSync(join(process.cwd(), 'src/styles.css'), 'utf8');
+    const regras = css.match(/#toast(?:\.visivel)?\s*\{[^}]*\}/g) ?? [];
+    expect(regras.length).toBeGreaterThanOrEqual(2);
+    document.head.innerHTML = '';
+    document.body.innerHTML = '';
+    const estilo = document.createElement('style');
+    estilo.textContent = regras.join('\n');
+    document.head.appendChild(estilo);
+    const toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+    return toast;
+  }
+
+  it('vazio e sem .visivel: visibility hidden (não vaza em captura)', () => {
+    const toast = montarToast();
+    expect(toast.textContent).toBe('');
+    expect(getComputedStyle(toast).visibility).toBe('hidden');
+  });
+
+  it('com texto e .visivel: visibility visible', () => {
+    const toast = montarToast();
+    toast.textContent = 'Conferência salva neste aparelho.';
+    toast.classList.add('visivel');
+    expect(getComputedStyle(toast).visibility).toBe('visible');
+  });
+
+  it('ao esconder de novo (remove .visivel), volta a hidden', () => {
+    const toast = montarToast();
+    toast.textContent = 'Resumo copiado.';
+    toast.classList.add('visivel');
+    expect(getComputedStyle(toast).visibility).toBe('visible');
+    toast.classList.remove('visivel');
+    expect(getComputedStyle(toast).visibility).toBe('hidden');
   });
 });
