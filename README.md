@@ -4,6 +4,10 @@
 
 Site: https://manoelvictord.github.io/passaporte-certo/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/resultado-desktop.png)
+
 ## O que ele faz
 
 - **Conferência guiada 100% local e offline:** domínio do site (tem que terminar em gov.br), login gov.br antes do formulário, forma de cobrança (PagTesouro/boleto do sistema × Pix para pessoa/empresa), beneficiário (Ministério da Justiça / Tesouro Nacional, CNPJ iniciado em 00.394.494), valor cobrado (taxa comum de R$ 257,25) e promessas típicas de golpe ("vaga" vendida, senha pedida fora do gov.br, urgência, dados por conversa).
