@@ -1,4 +1,4 @@
-// ui.js — construção do DOM do resultado e dos salvos.
+// ui.js, construção do DOM do resultado e dos salvos.
 // Só createElement + textContent: nenhum innerHTML, nenhum dado do
 // usuário vira marcação (baseline A9; payload <img onerror> é texto).
 
@@ -30,7 +30,7 @@ export function montarResultado(doc, entrada, resultado, callbacks = {}) {
   carimbo.append(el(doc, 'p', 'carimbo-kicker', 'Conferência local · nenhum dado saiu do aparelho'));
   carimbo.append(el(doc, 'h3', 'veredito-titulo', resultado.rotulo));
   const detalhe = resultado.veredito === 'pare'
-    ? `${resultado.graves} sinal(is) de golpe nesta jornada. Não pague nada neste site/anúncio — o pedido oficial é em domínio gov.br, com login antes do formulário e taxa para o Ministério da Justiça / Tesouro Nacional.`
+    ? `${resultado.graves} sinal(is) de golpe nesta jornada. Não pague nada neste site/anúncio, o pedido oficial é em domínio gov.br, com login antes do formulário e taxa para o Ministério da Justiça / Tesouro Nacional.`
     : resultado.veredito === 'confira'
       ? 'Nenhum sinal grave, mas há ponto(s) sem conferir. Resolva os itens marcados "Confira" antes de pagar qualquer valor.'
       : 'Domínio, login, cobrança, beneficiário e valor batem com o fluxo oficial. Mesmo assim, confirme o beneficiário na tela do banco antes de concluir o pagamento.';
@@ -103,7 +103,7 @@ export function montarVazio(doc) {
   const caixa = el(doc, 'div', 'estado-vazio');
   caixa.dataset.estado = 'vazio';
   caixa.append(
-    el(doc, 'p', null, 'Nenhuma conferência ainda. Conte o que o site ou anúncio mostrou — domínio, login, cobrança e beneficiário — e o carimbo do veredito aparece aqui, sinal por sinal.'),
+    el(doc, 'p', null, 'Nenhuma conferência ainda. Conte o que o site ou anúncio mostrou, domínio, login, cobrança e beneficiário, e o carimbo do veredito aparece aqui, sinal por sinal.'),
   );
   return caixa;
 }

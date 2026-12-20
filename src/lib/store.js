@@ -1,4 +1,4 @@
-// store.js — conferências salvas SOMENTE no aparelho (localStorage).
+// store.js, conferências salvas SOMENTE no aparelho (localStorage).
 // Nada sai do navegador: sem rede, sem conta, sem telemetria.
 // Dado corrompido ou de versão antiga é descartado em silêncio seguro
 // (lista vazia), nunca quebra a tela (baseline A10).

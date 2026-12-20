@@ -1,4 +1,4 @@
-// relatorio.js — resumo em texto puro da conferência, para copiar,
+// relatorio.js, resumo em texto puro da conferência, para copiar,
 // imprimir ou guardar. Texto puro de propósito: cola em qualquer
 // lugar sem carregar formatação nem script.
 
@@ -13,7 +13,7 @@ const NIVEL = { grave: 'SINAL DE GOLPE', atencao: 'CONFERIR', ok: 'OK' };
 export function montarRelatorio(entrada, resultado) {
   if (!resultado?.ok) return '';
   const linhas = [
-    'PASSAPORTE CERTO — resumo da conferência',
+    'PASSAPORTE CERTO: resumo da conferência',
     `Veredito: ${resultado.rotulo}`,
     `Site conferido: ${entrada.dominio || '(domínio não informado)'}`,
     `Login gov.br: ${ROTULOS_OPCAO.loginGov[entrada.loginGov]}`,

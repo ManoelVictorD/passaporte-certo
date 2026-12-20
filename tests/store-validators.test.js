@@ -66,7 +66,7 @@ describe('lerParametros', () => {
 });
 
 describe('store local', () => {
-  it('salva, lê, apaga — só no aparelho', () => {
+  it('salva, lê, apaga, só no aparelho', () => {
     const st = storageFalso();
     expect(lerCasos(st)).toEqual([]);
     const r = salvarCaso(st, { id: 'c1', rotulo: 'Oficial', salvoEm: '2026-12-18T00:00:00Z', entrada });
@@ -123,7 +123,7 @@ describe('relatório copiável', () => {
   it('resumo do golpe traz veredito, sinais, roteiro e aviso educativo', () => {
     const golpe = { ...entrada, dominio: 'passaporte-gov.exemplo', cobranca: 'pix-pessoa-fisica', beneficiario: 'outro', valor: 189.9, jaPagou: 'sim' };
     const texto = montarRelatorio(golpe, avaliar(golpe));
-    expect(texto).toContain('PARE — sinais de golpe');
+    expect(texto).toContain('PARE: sinais de golpe');
     expect(texto).toContain('[SINAL DE GOLPE]');
     expect(texto).toContain('Roteiro oficial:');
     expect(texto).toContain('Se já pagou:');

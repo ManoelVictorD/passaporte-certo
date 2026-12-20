@@ -73,7 +73,7 @@ describe('validarEntrada', () => {
   });
 });
 
-describe('avaliar — vereditos', () => {
+describe('avaliar, vereditos', () => {
   it('jornada oficial completa carimba SINAIS OFICIAIS CONFEREM', () => {
     const r = avaliar(oficial);
     expect(r.ok).toBe(true);

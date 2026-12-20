@@ -1,4 +1,4 @@
-// validators.js — validação e saneamento de tudo que entra de fora
+// validators.js, validação e saneamento de tudo que entra de fora
 // (formulário, URL, arquivo importado, armazenamento local).
 // Princípio (baseline A9/A10): dado ruim vira erro legível, nunca
 // exceção nem tela quebrada.
@@ -37,7 +37,7 @@ export function normalizarEntrada(bruto) {
 }
 
 // Parâmetros de URL aceitos: SÓ exemplo=1 (demonstração determinística
-// dos gates visuais). Nenhum parâmetro muda regra, valor ou veredito —
+// dos gates visuais). Nenhum parâmetro muda regra, valor ou veredito ,
 // link montado por terceiro não forja "sinais conferem".
 export function lerParametros(busca) {
   const params = new URLSearchParams(typeof busca === 'string' ? busca : '');

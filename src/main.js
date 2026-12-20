@@ -1,4 +1,4 @@
-// main.js — fiação da interface do Passaporte Certo.
+// main.js, fiação da interface do Passaporte Certo.
 // Tudo local: nenhuma requisição de rede com dado do usuário, nenhum
 // analytics, nenhuma telemetria. O endereço conferido nunca é acessado.
 // O service worker só cacheia o shell.
@@ -71,7 +71,7 @@ function consultar(entrada) {
   }
   destino.append(montarResultado(document, entrada, resultado, {
     onSalvar: () => {
-      const rotulo = `Conferência: ${entrada.dominio || 'sem domínio'} — ${resultado.rotulo}`;
+      const rotulo = `Conferência: ${entrada.dominio || 'sem domínio'}, ${resultado.rotulo}`;
       const r = salvarCaso(window.localStorage, {
         id: `caso-${Date.now()}`,
         rotulo,
@@ -90,7 +90,7 @@ function consultar(entrada) {
         await navigator.clipboard.writeText(montarRelatorio(entrada, resultado));
         toast('Resumo copiado.');
       } catch {
-        toast('Não consegui copiar automaticamente — use Imprimir / PDF.');
+        toast('Não consegui copiar automaticamente, use Imprimir / PDF.');
       }
     },
     onImprimir: () => window.print(),

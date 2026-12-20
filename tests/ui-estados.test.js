@@ -21,7 +21,7 @@ describe('estados da interface (A95)', () => {
     const node = montarResultado(document, golpe, avaliar(golpe));
     expect(node.dataset.estado).toBe('sucesso');
     expect(node.querySelector('.carimbo-pare')).not.toBeNull();
-    expect(node.textContent).toContain('PARE — sinais de golpe');
+    expect(node.textContent).toContain('PARE: sinais de golpe');
     expect(node.querySelectorAll('.sinal-grave').length).toBeGreaterThanOrEqual(5);
     expect(node.textContent).toContain('Você já pagou: o que fazer agora');
     expect(node.textContent).toContain('Roteiro oficial, passo a passo');
@@ -100,7 +100,7 @@ describe('regressão: toast vazio invisível (auditoria 18/12, ESP-14)', () => {
   // A correção de 18/12 foi só CSS+doc, sem trava: a caixa vazia do
   // toast (fora da tela por transform) vazava em captura de página
   // inteira. Este teste aplica as regras reais de #toast do
-  // styles.css e confere o estilo computado — no CSS anterior (sem
+  // styles.css e confere o estilo computado, no CSS anterior (sem
   // visibility) ele reprova.
   function montarToast() {
     const css = readFileSync(join(process.cwd(), 'src/styles.css'), 'utf8');
