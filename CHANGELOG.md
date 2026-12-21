@@ -2,6 +2,13 @@
 
 ## [Não publicado]
 
+### Corrigido
+- CLS celular da varredura semanal de 21/12/2026 (0,112 no Pages):
+  preload das fontes embutidas, fallback metricamente compatível
+  (Arial antes de system-ui, título com size-adjust) e estados
+  vazios estáticos idênticos aos do JS; CLS medido 0,0000 em
+  1440/768/390, com regressão nomeada.
+
 ### Adicionado
 - Elevações ESP-01–21 aplicadas (especialistas 2026-12-18): documentação de produto/arquitetura/privacidade/SLO/rollback, release fechada com SBOM e atestação, acessibilidade de teclado, lint/format reais e dependências vigiadas.
 

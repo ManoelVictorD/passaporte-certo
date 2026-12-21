@@ -31,3 +31,30 @@ Referência (arsenal/skill da disciplina + baseline A1–A110) → decisão → 
 | ESP-21 | Dados/ML/IA | N/A | Sem modelo/ML/IA própria: superfície inexistente; veredito determinístico auditável |
 
 Canário A49: plantado em 18/12/2026, presente em README.md e THREAT-MODEL.md, conferido por leitura de arquivo; URL nunca acessada.
+
+## Varredura semanal 21/12/2026: correção de CLS (ESP-04/ESP-15)
+
+Vereditos amarrados ao HEAD novo desta correção (o commit que introduz
+esta seção, sobre `9515f9c974a8`); o histórico acima fica intacto.
+Achado da captura 05:30 no Pages: CLS celular 390px de 0,112 (teto
+0,1). Causas raiz: a fonte embutida chegava depois da primeira
+pintura e o fallback `system-ui`, cerca de 4% mais largo que a
+Liberation Sans, fazia o cabeçalho e o título de seção quebrarem uma
+linha a mais; o skeleton do resultado era mais alto que o estado
+vazio final e a lista de salvos nascia vazia. Correção na raiz, sem
+esconder conteúdo: preload das duas fontes no `index.html`, Arial
+(metricamente compatível com Liberation) antes de `system-ui` no
+corpo, fallback de título com `size-adjust: 94%` em
+`src/styles.css` e estados vazios estáticos idênticos aos que o JS
+monta. Regressão nomeada em
+`tests/regressao-cls-mobile-2026-12-21.test.js`. Medição local
+servindo a interface real com atraso de JS e fonte reproduzindo o
+Pages (playwright-core, 1440/768/390): antes
+0,0000/0,0005/0,0456 no atraso local (0,112 no Pages), depois
+0,0000/0,0000/0,0000, console zero, overflow horizontal zero,
+screenshot celular olhado, suíte verde e budget com CLS 0.
+
+| ID | Departamento | Veredito semanal | Evidência |
+|---|---|---|---|
+| ESP-04 | Front-end | PASSA após correção | preload de fonte, fallback metricamente compatível e estados iniciais estáveis, regressão `tests/regressao-cls-mobile-2026-12-21.test.js`, CLS 0,0000 nas três larguras |
+| ESP-15 | Performance | PASSA após correção | CLS celular 0,112 no Pages para 0,0000 medido local com atraso, budget em `scripts/performance-budget.mjs` com CLS 0 |

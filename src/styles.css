@@ -19,6 +19,17 @@
   font-weight: 700 900;
   font-display: block;
 }
+/* Fallback de titulo com ajuste de tamanho (CLS 21/12/2026): durante o
+   carregamento, o negrito de reserva e mais largo e o titulo de secao
+   quebrava uma linha a mais no celular, empurrando o formulario.
+   Com size-adjust o reserva ocupa a mesma largura da Liberation e a
+   troca nao muda o numero de linhas. */
+@font-face {
+  font-family: "Liberation Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("DejaVu Sans");
+  font-weight: 400 900;
+  size-adjust: 94%;
+}
 
 :root {
   --papel: #f6f1e3;
@@ -37,8 +48,14 @@
   --borda: #c9bfa5;
   --linha-form: #9db3c6;
   --foco: #b3231b;
-  --fonte-titulo: "Liberation Sans", Arial, sans-serif;
-  --fonte-corpo: "Liberation Sans", system-ui, Arial, sans-serif;
+  --fonte-titulo: "Liberation Sans", "Liberation Sans Fallback", Arial, sans-serif;
+  /* Arial antes de system-ui: Liberation Sans e metricamente
+     compativel com Arial, entao o texto nao muda de largura (nem de
+     numero de linhas no cabecalho) quando a fonte embutida chega.
+     Com system-ui antes, o fallback era ~4% mais largo e o
+     cabecalho encolhia uma linha no celular: CLS 0,112 medido no
+     Pages em 21/12/2026. */
+  --fonte-corpo: "Liberation Sans", Arial, "Helvetica Neue", system-ui, sans-serif;
   --esp-1: 0.5rem;
   --esp-2: 1rem;
   --esp-3: 1.5rem;

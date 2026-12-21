@@ -38,3 +38,17 @@ Melhoria aplicada nesta passada: toast vazio fora da tela agora é
 inteira). Vereditos AUD-01 a AUD-09: os mesmos da tabela acima,
 re-verificados nesta passada; AUD-06/07 seguem N/A por superfície
 inexistente (sem servidor, API ou integração cliente-servidor).
+
+## AUD-04 na varredura semanal de 21/12/2026
+
+AUD-04 acessibilidade e performance: PASSA após correção no HEAD novo
+desta passada. A captura 05:30 mediu CLS celular 0,112 (teto 0,1) no
+Pages: troca de fonte tardia com fallback mais largo encolhendo
+cabeçalho e título de seção, skeleton do resultado mais alto que o
+estado vazio e lista de salvos nascendo vazia. Correção com preload
+das fontes, fallback metricamente compatível (Arial antes de
+`system-ui`, título com `size-adjust: 94%`) e estados vazios
+estáticos idênticos aos do JS; regressão em
+`tests/regressao-cls-mobile-2026-12-21.test.js` e remedição local com
+atraso de JS e fonte: CLS 0,0000 em 1440/768/390, console zero e
+overflow zero.

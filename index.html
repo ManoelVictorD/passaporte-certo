@@ -17,6 +17,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <script src="./frame-buster.js"></script>
+<!-- CLS (varredura semanal 21/12/2026): preload das fontes para a
+     troca nao acontecer depois da primeira pintura no celular. -->
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./src/styles.css">
 <link rel="stylesheet" href="elevacao-a11y.css">
 <meta property="og:title" content="Passaporte Certo">
@@ -99,13 +103,13 @@
       <button type="submit" class="botao-carimbo">Carimbar o veredito</button>
       <button type="button" id="botao-exemplo" class="botao-secundario">Ver um exemplo de golpe</button>
     </form>
-    <div id="resultado" aria-live="polite" aria-busy="true"><div class="estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-carimbo" aria-hidden="true"></div><p>Carregando o carimbo do veredito…</p></div></div>
+    <div id="resultado" aria-live="polite" aria-busy="false"><div class="estado-vazio" data-estado="vazio"><p>Nenhuma conferência ainda. Conte o que o site ou anúncio mostrou, domínio, login, cobrança e beneficiário, e o carimbo do veredito aparece aqui, sinal por sinal.</p></div></div>
   </section>
 
   <section id="salvos" aria-labelledby="titulo-salvos">
     <h2 id="titulo-salvos" class="titulo-secao"><span class="campo-num">Campo 02</span> Conferências salvas neste aparelho</h2>
     <p class="ajuda">Salvas só aqui, no seu navegador. Nada é enviado para servidor nenhum.</p>
-    <div id="lista-salvos"></div>
+    <div id="lista-salvos"><p class="estado-vazio" data-estado="vazio">Nada salvo ainda. Faça uma conferência e toque em "Salvar esta conferência".</p></div>
     <div class="acoes-salvos">
       <button type="button" id="exportar" class="botao-secundario">Exportar salvos (.json)</button>
       <label class="botao-secundario rotulo-arquivo" for="importar">Importar salvos</label>
