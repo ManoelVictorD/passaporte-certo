@@ -58,3 +58,17 @@ screenshot celular olhado, suíte verde e budget com CLS 0.
 |---|---|---|---|
 | ESP-04 | Front-end | PASSA após correção | preload de fonte, fallback metricamente compatível e estados iniciais estáveis, regressão `tests/regressao-cls-mobile-2026-12-21.test.js`, CLS 0,0000 nas três larguras |
 | ESP-15 | Performance | PASSA após correção | CLS celular 0,112 no Pages para 0,0000 medido local com atraso, budget em `scripts/performance-budget.mjs` com CLS 0 |
+
+## Re-verificação ESP-15 em 2026-12-21 16:30 (frente A)
+
+Veredito ESP-15 (Performance): PASSA, re-medido sobre o HEAD
+`6cfe45a5fd72b96572947b8982ef1ee37e4e3445` (o commit desta seção o sucede sem mudar interface).
+A correção de CLS registrada acima já estava no remoto; nesta passada
+ela foi conferida de novo, sem nova mudança de código. Achado
+original: CLS de 0,112 no celular 390px na captura das 05:30, teto de 0,1. Medição nova servindo os
+arquivos desse HEAD em Chromium headless (playwright-core), com
+atraso de 600 ms em JavaScript e fonte para reproduzir a chegada
+assíncrona, somando as entradas de layout-shift sem entrada recente
+da pessoa: 0,0000 em 1440px, 0,0000 em 768px e 0,0169 em 390px (um deslocamento com o atraso de 600 ms, abaixo do teto de 0,1). Regressão nomeada em
+`tests/regressao-cls-mobile-2026-12-21.test.js`, que trava a reserva
+de altura do conteúdo assíncrono.
