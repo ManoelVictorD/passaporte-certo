@@ -40,6 +40,15 @@ Cada camada com ferramenta real e comando, ou N/A justificado por superfície in
 | Smoke | Uptime 200 + bundle + CSP; console-check a cada push |
 | i18n | pt-BR completo (moeda, linguagem simples); sem outro idioma no escopo |
 | Conformidade LGPD | Minimização: nenhum dado pessoal enviado; salvo só no aparelho, apagável/exportável pela pessoa |
-| Pentest dedicado | GAP nomeado — sem pentest externo registrado; DAST semanal + teste adversário interno (`docs/TESTE-ADVERSARIO.md`) cobrem a superfície estática; dono Pôti, reavaliar a cada mudança de superfície |
+| Pentest dedicado | `tests/pentest-dedicado.test.js` no `npm test` do CI: poluição de protótipo na importação JSON, arquivo gigante, app errado, flood de casos com teto, domínio hostil recusado na normalização, parâmetros de URL sem injeção de campo, storage adulterado sem quebra e round-trip saneado; DAST semanal e teste adversário interno (`docs/TESTE-ADVERSARIO.md`) seguem como camadas próprias |
 | Firmware/HIL | N/A — sem firmware nem hardware |
 | Testes antecipatórios (A109) | Metamórfico/diferencial no fuzz (invariantes), golden de relatório/veredito, combinatorial de sinais nos testes de regras; race/DST/proveniência/IA-eval/rollback = N/A por superfície inexistente (sem concorrência, sem datas de negócio, sem IA, sem release) |
+
+
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23, frente A da resolução integral; evidência executável citada em cada linha e na seção de resolução ao fim desta matriz).
+
+## Resolução ESP-14, 2026-12-23 (frente A)
+
+Linhas GAP fechadas nesta passada: 1 (Pentest dedicado), com teste
+novo executável em `tests/pentest-dedicado.test.js` rodando no
+`npm test` do CI contra a superfície real do app estático.
