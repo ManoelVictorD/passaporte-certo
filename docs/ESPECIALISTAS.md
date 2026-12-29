@@ -72,3 +72,7 @@ assíncrona, somando as entradas de layout-shift sem entrada recente
 da pessoa: 0,0000 em 1440px, 0,0000 em 768px e 0,0169 em 390px (um deslocamento com o atraso de 600 ms, abaixo do teto de 0,1). Regressão nomeada em
 `tests/regressao-cls-mobile-2026-12-21.test.js`, que trava a reserva
 de altura do conteúdo assíncrono.
+
+## ESP-01 Produto, passada de 29/12/2026
+
+Base relida no remoto antes da edição: `1ec38d4750d0` (`1ec38d4750d030766ce9eb8f29b73cbe8954e851`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: teste de porta falsa com funcionalidade candidata específica deste produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada da porta ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, perfil e amostra alvo como estimativa, as quatro perguntas abertas, critério para resposta inválida fora das curvas, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo somente como referência de percepção e decisão cruzada com custo, margem e teste real de compra. Nenhum número, demanda, amostra ou preço inventado como fato; estimativa declarada como estimativa e coleta não executada registrada como tal. Vereditos existentes das demais disciplinas preservados sem alteração.
