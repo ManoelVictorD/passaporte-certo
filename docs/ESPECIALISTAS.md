@@ -76,3 +76,16 @@ de altura do conteúdo assíncrono.
 ## ESP-01 Produto, passada de 29/12/2026
 
 Base relida no remoto antes da edição: `1ec38d4750d0` (`1ec38d4750d030766ce9eb8f29b73cbe8954e851`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: teste de porta falsa com funcionalidade candidata específica deste produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada da porta ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, perfil e amostra alvo como estimativa, as quatro perguntas abertas, critério para resposta inválida fora das curvas, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo somente como referência de percepção e decisão cruzada com custo, margem e teste real de compra. Nenhum número, demanda, amostra ou preço inventado como fato; estimativa declarada como estimativa e coleta não executada registrada como tal. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada ESP-08 a ESP-14 de 2026-12-30 (13:30, frente A, práticas A196)
+
+Base relida no remoto antes da edição: `9ca3ecdcedc00266dc76c760e976ea1036b42627`. ESP-10 PASSA em `docs/SLO.md` com queima em múltiplas janelas da
+página de verificação. ESP-12 PASSA em `SECURITY.md`: causa raiz do
+alerta CodeQL em `scripts/format-check.mjs` e da classe orientação
+errada como falha. ESP-13 PASSA em `PRIVACY.md` sobre as respostas
+da jornada e o relatório compartilhado. ESP-14 PASSA em
+`tests/pares-a196.test.js`, pares dos sinais do veredito com a
+invariante de nunca conferir com sinal grave. ESP-08 N/A: PWA
+estático sem aplicativo desktop para macOS. ESP-09 N/A: sem
+dispositivo. ESP-11 N/A: sem servidor nem rota que mude estado.
+Sem declaração de conformidade integral da frota.
