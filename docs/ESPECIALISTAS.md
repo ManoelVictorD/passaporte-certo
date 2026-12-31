@@ -89,3 +89,25 @@ invariante de nunca conferir com sinal grave. ESP-08 N/A: PWA
 estático sem aplicativo desktop para macOS. ESP-09 N/A: sem
 dispositivo. ESP-11 N/A: sem servidor nem rota que mude estado.
 Sem declaração de conformidade integral da frota.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+O golpe mira quem quer tirar passaporte: site falso cobra Pix por
+vaga que nao existe. A verificacao guiada carimba o veredito sinal a
+sinal antes do pagamento. Matriz desta passada:
+
+| Pratica | Veredito | Evidencia |
+| --- | --- | --- |
+| ESP-15 imagem responsiva | N/A | busca executada: img aparece so em comentario e payload de teste adversarial; nenhuma imagem de conteudo na pagina |
+| ESP-16 titulo por vista | PASSA | index.html pergunta se o site do passaporte e oficial ou golpe; jornada em tela unica |
+| ESP-17 excecao nao ignorada | PASSA | arquivo ilegivel do check-links justificado no lugar; nenhuma outra captura vazia na varredura |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com endereco de conferencia e navegador; protecao de .env no .gitignore |
+| ESP-19 revisao de dependencia | PASSA | dependency review so em pull_request, fail-on-severity high, action fixada por SHA |
+| ESP-20 alerta acionavel | PASSA | criterio de chamado proprio em docs/SLO.md para a pagina publicada |
+| ESP-21 esquema de dados de modelo | N/A | sem treino, inferencia ou biblioteca de modelo; sinais e veredito sao regras escritas |
+
+Nenhum dado de quem verifica sai do navegador, e o ambiente
+documentado nao pede credencial alguma: so o endereco usado nas
+conferencias e o navegador delas. O carimbo de oficial ou golpe
+nasce de sinais conferiveis um a um, nao de classificacao aprendida
+de exemplos.

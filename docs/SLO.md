@@ -31,3 +31,12 @@ perdido), tempo até detectar e tempo até rearmar depois da
 recuperação; limiar sem essas quatro medidas revisadas na rotação
 de especialistas é considerado não calibrado. Fonte do método:
 Google SRE Workbook, capítulo 5, Alerting on SLOs.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Chamado somente com a pagina publicada inacessivel ou carimbando
+como oficial um endereco sabidamente falso, existindo correcao
+imediata (republicar, reverter o sinal, tirar a versao do ar) e
+gente conferindo site de passaporte naquele periodo. Falha isolada
+de sonda abre tarefa: ruido fora de hora desgasta a resposta ao
+alerta que protege o Pix de quem esta prestes a pagar o golpe.

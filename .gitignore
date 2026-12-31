@@ -9,3 +9,8 @@ tests/visual/diff-*.png
 reports/
 .stryker-tmp/
 tests/visual/atual-*.png
+
+# Ambiente local nunca versionado; exemplo fica
+.env
+.env.*
+!.env.example
