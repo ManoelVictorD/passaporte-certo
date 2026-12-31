@@ -2,7 +2,7 @@
   "description": "Verificação guiada e 100% local da jornada do passaporte: domínio gov.br, login gov.br antes do formulário (novo fluxo da Polícia Federal de 14/12/2026), taxa comum de R$ 257,25 via PagTesouro/boleto e beneficiário Ministério da Justiça/Tesouro Nacional viram veredito carimbado, roteiro oficial e o que fazer se já pagou. PWA offline, tudo local, ferramenta educativa.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
